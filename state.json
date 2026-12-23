@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "turn": 3,
+  "turn": 4,
   "status": "playing",
   "lastActor": "kam-hq",
   "lastAction": "east",
@@ -16,7 +16,7 @@
     "xp": 0,
     "nextXp": 50,
     "atk": 22,
-    "torch": 94
+    "torch": 92
   },
   "camp": {
     "x": 1,
@@ -132,12 +132,12 @@
     }
   ],
   "log": [
-    "@kam-hq moved south into Ember Camp [1,4].",
     "@kam-hq moved east into Ashen Shore [2,4].",
-    "@kam-hq moved east into Ashen Shore [3,4]."
+    "@kam-hq moved east into Ashen Shore [3,4].",
+    "@kam-hq peered east into deep midnight water. Path blocked."
   ],
   "adventurers": {
-    "kam-hq": 3
+    "kam-hq": 4
   },
   "seed": 1337
 }
