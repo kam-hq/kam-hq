@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "turn": 0,
+  "status": "playing",
+  "lastActor": "kam-hq",
+  "lastAction": "init",
+  "hero": {
+    "x": 1,
+    "y": 3,
+    "facing": "right",
+    "hp": 100,
+    "maxHp": 100,
+    "mp": 50,
+    "maxMp": 50,
+    "lv": 1,
+    "xp": 0,
+    "nextXp": 50,
+    "atk": 22,
+    "torch": 100
+  },
+  "camp": {
+    "x": 1,
+    "y": 3
+  },
+  "relics": [
+    {
+      "id": "vision",
+      "name": "Vision Totem",
+      "repo": "pashu-parichay",
+      "x": 1,
+      "y": 0,
+      "desc": "90.9% mAP50 sight across 73 forms",
+      "found": false
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher Seal",
+      "repo": "upi-fraud-detection",
+      "x": 5,
+      "y": 1,
+      "desc": "Sub-50ms ward anchored in SHA-256",
+      "found": false
+    },
+    {
+      "id": "provenance",
+      "name": "Vial of Provenance",
+      "repo": "pharma-chain",
+      "x": 3,
+      "y": 2,
+      "desc": "Fourfold custody on immutable stone",
+      "found": false
+    },
+    {
+      "id": "ballot",
+      "name": "Ballot Runestone",
+      "repo": "chain-vote",
+      "x": 7,
+      "y": 0,
+      "desc": "One-soul one-mark consensus seal",
+      "found": false
+    },
+    {
+      "id": "oracle",
+      "name": "Glass Oracle",
+      "repo": "smart-mirror",
+      "x": 2,
+      "y": 3,
+      "desc": "Silent mirror reading wind & sky",
+      "found": false
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "name": "Hollow Shade",
+      "kind": "shade",
+      "x": 2,
+      "y": 1,
+      "hp": 35,
+      "maxHp": 35,
+      "atk": 8,
+      "xp": 25,
+      "alive": true
+    },
+    {
+      "id": "e2",
+      "name": "Reed Stalker",
+      "kind": "shade",
+      "x": 4,
+      "y": 2,
+      "hp": 40,
+      "maxHp": 40,
+      "atk": 10,
+      "xp": 30,
+      "alive": true
+    },
+    {
+      "id": "e3",
+      "name": "Night Hound",
+      "kind": "hound",
+      "x": 1,
+      "y": 2,
+      "hp": 45,
+      "maxHp": 45,
+      "atk": 11,
+      "xp": 35,
+      "alive": true
+    },
+    {
+      "id": "e4",
+      "name": "Ruin Warden",
+      "kind": "wyrm",
+      "x": 6,
+      "y": 0,
+      "hp": 65,
+      "maxHp": 65,
+      "atk": 14,
+      "xp": 55,
+      "alive": true
+    },
+    {
+      "id": "e5",
+      "name": "Ashen Wyrm",
+      "kind": "wyrm",
+      "x": 5,
+      "y": 1,
+      "hp": 90,
+      "maxHp": 90,
+      "atk": 16,
+      "xp": 90,
+      "alive": true
+    }
+  ],
+  "log": [
+    "A cold moon rises over the Ashen Shore. The Ember Camp crackles.",
+    "Seek the 5 relics scattered across the dark. [Click a move below]"
+  ],
+  "adventurers": {},
+  "seed": 1337
+}
