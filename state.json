@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "turn": 4,
+  "turn": 5,
   "status": "playing",
   "lastActor": "kam-hq",
-  "lastAction": "east",
+  "lastAction": "rest",
   "hero": {
     "x": 3,
     "y": 4,
@@ -16,7 +16,7 @@
     "xp": 0,
     "nextXp": 50,
     "atk": 22,
-    "torch": 92
+    "torch": 100
   },
   "camp": {
     "x": 1,
@@ -132,12 +132,12 @@
     }
   ],
   "log": [
-    "@kam-hq moved east into Ashen Shore [2,4].",
     "@kam-hq moved east into Ashen Shore [3,4].",
-    "@kam-hq peered east into deep midnight water. Path blocked."
+    "@kam-hq peered east into deep midnight water. Path blocked.",
+    "@kam-hq caught breath beneath the moon (+22 HP, +18 MP)."
   ],
   "adventurers": {
-    "kam-hq": 4
+    "kam-hq": 5
   },
   "seed": 1337
 }
