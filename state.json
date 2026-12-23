@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "turn": 2,
+  "turn": 3,
   "status": "playing",
   "lastActor": "kam-hq",
   "lastAction": "east",
   "hero": {
-    "x": 2,
+    "x": 3,
     "y": 4,
     "facing": "right",
     "hp": 100,
@@ -16,7 +16,7 @@
     "xp": 0,
     "nextXp": 50,
     "atk": 22,
-    "torch": 96
+    "torch": 94
   },
   "camp": {
     "x": 1,
@@ -132,12 +132,12 @@
     }
   ],
   "log": [
-    "Seek the 5 relics scattered across the dark. [Click a move below]",
     "@kam-hq moved south into Ember Camp [1,4].",
-    "@kam-hq moved east into Ashen Shore [2,4]."
+    "@kam-hq moved east into Ashen Shore [2,4].",
+    "@kam-hq moved east into Ashen Shore [3,4]."
   ],
   "adventurers": {
-    "kam-hq": 2
+    "kam-hq": 3
   },
   "seed": 1337
 }
