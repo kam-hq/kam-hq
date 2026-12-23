@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "turn": 0,
+  "turn": 1,
   "status": "playing",
   "lastActor": "kam-hq",
-  "lastAction": "init",
+  "lastAction": "south",
   "hero": {
     "x": 1,
-    "y": 3,
+    "y": 4,
     "facing": "right",
     "hp": 100,
     "maxHp": 100,
@@ -16,7 +16,7 @@
     "xp": 0,
     "nextXp": 50,
     "atk": 22,
-    "torch": 100
+    "torch": 98
   },
   "camp": {
     "x": 1,
@@ -133,8 +133,11 @@
   ],
   "log": [
     "A cold moon rises over the Ashen Shore. The Ember Camp crackles.",
-    "Seek the 5 relics scattered across the dark. [Click a move below]"
+    "Seek the 5 relics scattered across the dark. [Click a move below]",
+    "@kam-hq moved south into Ember Camp [1,4]."
   ],
-  "adventurers": {},
+  "adventurers": {
+    "kam-hq": 1
+  },
   "seed": 1337
 }
