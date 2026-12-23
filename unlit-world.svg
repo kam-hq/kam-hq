@@ -54,7 +54,7 @@
   <!-- Top Terminal Header -->
   <text x="24" y="27" class="hud" fill="#eef4ff" font-weight="bold">UNLIT NIGHT</text>
   <text x="126" y="27" class="hud" fill="#64789a">// ASHEN SHORE</text>
-  <text x="898" y="27" text-anchor="end" class="hud" fill="#64789a">SECTOR [3,4]  ·  TURN #5  ·  LAST: @kam-hq</text>
+  <text x="898" y="27" text-anchor="end" class="hud" fill="#64789a">SECTOR [3,4]  ·  TURN #6  ·  LAST: @kam-hq</text>
   <line x1="12" y1="41" x2="910" y2="41" stroke="#1d2b44" stroke-width="1" />
 
   <!-- Corner reticle marks -->
@@ -115,13 +115,13 @@
   <rect x="12" y="449" width="898" height="112" rx="6" fill="#060b14" stroke="#1d2b44" stroke-width="1" />
 
   <!-- Stats Column -->
-  <text x="24" y="473" class="hud" xml:space="preserve"><tspan fill="#ff5c6c">HP</tspan> <tspan fill="#ff5c6c">████████████</tspan> <tspan fill="#cdd9f0">100/100</tspan>   <tspan fill="#5da9ff">MP</tspan> <tspan fill="#5da9ff">██████████</tspan> <tspan fill="#cdd9f0">50/50</tspan>   <tspan fill="#ffd966">◆ 0/5</tspan></text>
+  <text x="24" y="473" class="hud" xml:space="preserve"><tspan fill="#ff5c6c">HP</tspan> <tspan fill="#ff5c6c">████████████</tspan> <tspan fill="#cdd9f0">100/100</tspan>   <tspan fill="#5da9ff">MP</tspan> <tspan fill="#5da9ff">███████░░░</tspan> <tspan fill="#cdd9f0">35/50</tspan>   <tspan fill="#ffd966">◆ 0/5</tspan></text>
   <text x="24" y="493" class="hud" xml:space="preserve"><tspan fill="#4fd18b">LV 1</tspan> <tspan fill="#4fd18b">░░░░░░░░░░</tspan> <tspan fill="#64789a">0/50 XP</tspan>     <tspan fill="#ffb347">FLAME</tspan> <tspan fill="#ffb347">████████</tspan> <tspan fill="#64789a">100%</tspan></text>
 
   <!-- Event Log -->
   <line x1="24" y1="505" x2="770" y2="505" stroke="#162238" stroke-width="1" />
-  <text x="24" y="524" class="hud" fill="#64789a">&gt; @kam-hq peered east into deep midnight water. Path blocked.</text>
-  <text x="24" y="543" class="hud" fill="#eef4ff">&gt; @kam-hq caught breath beneath the moon (+22 HP, +18 MP).<tspan class="flicker" fill="#ffb347"> _</tspan></text>
+  <text x="24" y="524" class="hud" fill="#64789a">&gt; @kam-hq caught breath beneath the moon (+22 HP, +18 MP).</text>
+  <text x="24" y="543" class="hud" fill="#eef4ff">&gt; @kam-hq flared Ember — golden light rolls across the dark.<tspan class="flicker" fill="#ffb347"> _</tspan></text>
 
   <!-- Live 9x5 Minimap -->
   <line x1="778" y1="459" x2="778" y2="551" stroke="#162238" stroke-width="1" />

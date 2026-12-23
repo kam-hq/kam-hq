@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "turn": 5,
+  "turn": 6,
   "status": "playing",
   "lastActor": "kam-hq",
-  "lastAction": "rest",
+  "lastAction": "ember",
   "hero": {
     "x": 3,
     "y": 4,
     "facing": "right",
     "hp": 100,
     "maxHp": 100,
-    "mp": 50,
+    "mp": 35,
     "maxMp": 50,
     "lv": 1,
     "xp": 0,
@@ -132,12 +132,12 @@
     }
   ],
   "log": [
-    "@kam-hq moved east into Ashen Shore [3,4].",
     "@kam-hq peered east into deep midnight water. Path blocked.",
-    "@kam-hq caught breath beneath the moon (+22 HP, +18 MP)."
+    "@kam-hq caught breath beneath the moon (+22 HP, +18 MP).",
+    "@kam-hq flared Ember — golden light rolls across the dark."
   ],
   "adventurers": {
-    "kam-hq": 5
+    "kam-hq": 6
   },
   "seed": 1337
 }
