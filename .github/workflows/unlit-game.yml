@@ -1,0 +1,122 @@
+name: Unlit Night ASCII Game
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action (north, south, east, west, strike, ember, rest, reset, render)"
+        required: true
+        default: "render"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: unlit-night-game
+  cancel-in-progress: false
+
+jobs:
+  turn:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.issue.title, 'unlit:')
+    steps:
+      - name: Checkout engine from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: engine
+
+      - name: Checkout persistent game-state branch
+        uses: actions/checkout@v4
+        with:
+          ref: game-state
+          path: state
+        continue-on-error: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Parse & validate action
+        id: cmd
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          INPUT_ACTION: ${{ github.event.inputs.action }}
+          DISPATCH_USER: ${{ github.actor }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RAW_ACTION="$INPUT_ACTION"
+            ACTOR="$DISPATCH_USER"
+          else
+            RAW_ACTION="${ISSUE_TITLE#unlit:}"
+            RAW_ACTION="${RAW_ACTION#move:}"
+            RAW_ACTION="${RAW_ACTION#action:}"
+            ACTOR="$ISSUE_USER"
+          fi
+          ACTION=$(echo "$RAW_ACTION" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+          case "$ACTION" in
+            north|south|east|west|strike|ember|rest|reset|render) ;;
+            *) ACTION="invalid" ;;
+          esac
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "actor=$ACTOR" >> "$GITHUB_OUTPUT"
+
+      - name: Run game turn
+        if: steps.cmd.outputs.action != 'invalid'
+        env:
+          STATE_PATH: state/state.json
+          SVG_PATH: state/unlit-world.svg
+          SUMMARY_PATH: summary.md
+        run: |
+          mkdir -p state
+          node engine/game/play.js "${{ steps.cmd.outputs.action }}" "${{ steps.cmd.outputs.actor }}"
+
+      - name: Commit updated world to game-state branch
+        if: steps.cmd.outputs.action != 'invalid'
+        run: |
+          cd state
+          if [ ! -d .git ]; then
+            git init
+            git checkout -B game-state
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+          git config user.name "unlit-night-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json unlit-world.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "turn: ${{ steps.cmd.outputs.action }} by @${{ steps.cmd.outputs.actor }}"
+            git push origin HEAD:game-state --force
+          fi
+
+      - name: Reply & close issue
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        env:
+          ACTION: ${{ steps.cmd.outputs.action }}
+        with:
+          script: |
+            const fs = require('fs');
+            let body = 'Invalid command. Use the control buttons in the README (north, south, east, west, strike, ember, rest, reset).';
+            if (process.env.ACTION !== 'invalid' && fs.existsSync('summary.md')) {
+              body = fs.readFileSync('summary.md', 'utf8');
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
