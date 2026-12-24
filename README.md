@@ -56,8 +56,6 @@ Inspired by *Ansenjeo*'s nocturnal ASCII ARPG aesthetic, **Unlit Night** runs in
 
 <br/>
 
-> *"We’re making the world a better place through technology, one algorithm at a time, disrupting everything that came before us."*  
-> *— Veni. Vidi. Vici.*
 
 ---
 
@@ -165,14 +163,6 @@ flowchart LR
 | **Data & Infra** | `PostgreSQL` `MongoDB` `MySQL` `Docker` `GitHub Actions` `Prometheus` `Grafana` `Linux` |
 
 ---
-
-## The 19-Year Contribution Canvas (2008–2026)
-
-| Years | Style | Rendered Motif |
-| :--- | :--- | :--- |
-| **2008 – 2022** | 7-Row Centered Typography | `WE ARE MAKING THE WORLD A BETTER PLACE THROUGH TECH ONE ALGORITHM AT A TIME` |
-| **2023 – 2025** | James231 3D Shaded Relief | `VENI` · `VIDI` · `VICI` |
-| **2026** | High-Density Typography | `KUSHAL` + flagship release anchors |
 
 <div align="center">
 
